@@ -237,7 +237,7 @@ impl EventSink {
     /// Builds the RFC 5424 frame and sends it. Fire-and-forget: errors are ignored.
     fn emit(&self, severity: u8, msgid: &str, body: String) {
         let pri = FACILITY * 8 + severity as u32;
-        let ts = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true);
+        let ts = jiff::Timestamp::now().strftime("%Y-%m-%dT%H:%M:%S%.3fZ");
         let frame = format!(
             "<{pri}>1 {ts} {} {APP_NAME} {} {msgid} - {body}",
             self.hostname, self.procid,

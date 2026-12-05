@@ -9,7 +9,7 @@ pub fn init(level: LevelFilter) -> anyhow::Result<()> {
     env_logger::Builder::new()
         .filter_level(level)
         .format(|buf, record| {
-            let ts = chrono::Local::now().format("%Y-%m-%dT%H:%M:%S%.3f");
+            let ts = jiff::ZonedDateTime::now().strftime("%Y-%m-%dT%H:%M:%S%.3f");
             writeln!(
                 buf,
                 "{} [{:<5}] {}",
